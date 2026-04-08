@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Financeiro Tech</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="filter-group">
+                <select id="filtroMes"></select>
+                <select id="filtroAno"></select>
+            </div>
+            <div class="actions-group">
+                <input type="text" id="buscaConta" placeholder="Buscar conta...">
+                <button onclick="abrirModal('boleto')" class="btn-primary"><i class="fas fa-plus"></i> Boleto</button>
+                <button onclick="abrirModal('parcela')" class="btn-secondary"><i class="fas fa-layer-group"></i> Parcelada</button>
+            </div>
+        </header>
+
+        <main class="dashboard">
+            <section class="lista-contas">
+                <div id="cardsContainer" class="cards-grid"></div>
+            </section>
+
+            <aside class="controles-inteligentes">
+                <div class="resumo-card">
+                    <h3>Resumo do Mês</h3>
+                    <div class="resumo-item"><span>Total:</span> <strong id="resumoTotal">R$ 0,00</strong></div>
+                    <div class="resumo-item"><span>Pago:</span> <strong id="resumoPago" class="text-verde">R$ 0,00</strong></div>
+                    <div class="resumo-item"><span>Pendente:</span> <strong id="resumoPendente" class="text-vermelho">R$ 0,00</strong></div>
+                    <div class="resumo-item"><span>Quantidade:</span> <strong id="resumoQtd">0</strong></div>
+                </div>
+
+                <div class="grafico-container">
+                    <canvas id="financeChart"></canvas>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <div id="modalLancamento" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="fecharModal()">&times;</span>
+            <h2 id="modalTitle">Novo Lançamento</h2>
+            <form id="formFinanceiro">
+                <input type="hidden" id="editId">
+                <input type="hidden" id="tipoLancamento">
+                
+                <div class="input-row">
+                    <input type="text" id="nome" placeholder="Nome do item" required>
+                    <select id="categoria">
+                        <option value="Geral">Categoria</option>
+                        <option value="Luz">Luz</option>
+                        <option value="Água">Água</option>
+                        <option value="Internet">Internet</option>
+                        <option value="Cartão">Cartão</option>
+                        <option value="Aluguel">Aluguel</option>
+                        <option value="Outros">Outros</option>
+                    </select>
+                </div>
+
+                <div class="input-row" id="camposSimples">
+                    <input type="number" step="0.01" id="valor" placeholder="Valor R$">
+                    <input type="date" id="data">
+                </div>
+
+                <div id="camposParcelados" style="display: none;">
+                    <div class="input-row">
+                        <input type="number" step="0.01" id="valorTotal" placeholder="Valor Total R$">
+                        <input type="number" id="qtdParcelas" placeholder="Qtd Parcelas">
+                    </div>
+                    <div class="input-row">
+                        <input type="number" step="0.01" id="valorParcela" placeholder="Valor da Parcela R$">
+                        <input type="date" id="dataInicial">
+                    </div>
+                </div>
+
+                <div class="input-row">
+                    <select id="status">
+                        <option value="pendente">Pendente</option>
+                        <option value="pago">Pago</option>
+                    </select>
+                </div>
+
+                <div class="upload-area">
+                    <label for="arquivo">
+                        <i class="fas fa-camera"></i> Adicionar Imagem (Galeria ou Foto)
+                    </label>
+                    <input type="file" id="arquivo" accept="image/*" capture="environment" onchange="previewImage(this)">
+                    <div id="imgPreview"></div>
+                </div>
+
+                <button type="submit" class="btn-save">Salvar Lançamento</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
